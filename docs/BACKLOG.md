@@ -11,7 +11,7 @@ Stand 29. Dezember 2026. **Erfasst** bedeutet geplant. **Entwurf** bedeutet, das
 | R02 | Entwurf | [Zimmer 17](../werkstatt/ZIMMER-17.md) als lesbare Werkstatteinheit mit Varianten und vorbereiteten Kommentaren. |
 | R03 | Entwurf | [Werkanalysen](../wissen/WERKANALYSEN.md) mit Fundstellen und Hinweisen zum Prüfstand. |
 
-## Erste Umsetzung nach Beauftragung
+## Entwicklungsauftrag 001 · 0.1.0 DEV
 
 | ID | Priorität | Aufgabe und überprüfbares Ergebnis |
 | --- | --- | --- |
@@ -45,3 +45,10 @@ Stand 29. Dezember 2026. **Erfasst** bedeutet geplant. **Entwurf** bedeutet, das
 ## Verlauf
 
 **29.12.2026** · Erste Dokumentation und redaktionelle Arbeitsfassung. Noch kein ausführbarer Produktstand. Der nächste technische Entscheidungspunkt ist der gemeinsame Arbeitsweg T01 bis T04.
+
+## Prüfnachweis 0.1.0 DEV
+
+- T01 und B01 · Gemeinsame Oberfläche, Offline-Browsertest über alle 34 Artikel und fünf Analysen, neun Varianten und sechs Breiten geprüft. Windows-x64-Paket erzeugt. Native Startprüfung separat erforderlich.
+- T02 und B02 · Redaktionelle Beratung und CLI-Prozess umgesetzt. Fehlende Installation, fehlende Anmeldung, Abbruch, Antwort und Limit kontrolliert getestet. Cloud-Liveversuch ohne Antwort. Persönlicher Windows-Livetest offen.
+- T03 · SQLite-Neustart und Wiederherstellung mit Testdaten sowie Desktop-Neustart mit Projekt und Notiz geprüft. Kein Drive-Abgleich.
+- T04 · Freigabeliste, Kennungen, interne Verweise und privater Testmarker im Build geprüft. Öffentlicher Betrieb separat abzunehmen.

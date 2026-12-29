@@ -5,7 +5,7 @@
 
 Wie klingt eine leere Station, wenn ausgerechnet dort jemand klingelt? In dieser Werkstatt führen Fragen wie diese von der Hörspielszene zur Dramaturgie und zurück zum eigenen Skript.
 
-**Stand vom 29. Dezember 2026** · Konzept und redaktionelle Arbeitsfassung. In diesem Repository gibt es bereits Lesestoff und eine Übung. Die App, die Windows-EXE, der Onlinebetrieb und die Anbindungen stehen noch aus.
+**0.1.0 DEV** · Web-App und portable Windows-x64-Ausgabe. [Bedienung, Installation und Entwicklung](docs/HANDBUCH.md) · [Änderungen](CHANGELOG.md)
 
 ## Direkt ausprobieren
 

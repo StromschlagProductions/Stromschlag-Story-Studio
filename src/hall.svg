@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="180" viewBox="0 0 460 180">
+<defs>
+<pattern id="hatch" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L4 0M-2 3L0 0M4 6L6 3" stroke="#262821" stroke-width=".6"/></pattern>
+<linearGradient id="fade"><stop stop-color="#f6f3eb"/><stop offset=".48" stop-color="#f6f3eb" stop-opacity="0"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="door"><path d="M0 0L42 -19V119L0 106Z" fill="#454740"/><path d="M5 4L38 -11V117L5 106Z" fill="#888574"/><path d="M9 10L32 1V45L9 50Z" fill="url(#hatch)"/><path d="M8 62l10 -1" stroke-width="3"/></g>
+</defs>
+<g stroke="#31352e" stroke-linejoin="round">
+<rect width="460" height="180" fill="#d2cdba"/>
+<path d="M0 0H460L211 80Z" fill="#878678"/>
+<path d="M0 180L211 101L460 180Z" fill="#aba995"/>
+<path fill="#767868" d="M0 75L211 91L460 77V180L211 101L0 180Z"/>
+<path d="M0 69L211 91L460 72M0 80L211 94L460 81M0 174L211 101L460 174" fill="none" stroke-width="3"/>
+<path d="M46 0L211 80L376 0M110 0L211 80L312 0M95 180L211 101L350 180M160 180L211 101L268 180M80 151H365M80 127H367M80 113H360M0 18H460M0 49H460M0 65H460" fill="none" stroke-width=".8"/>
+<path d="M178 68h63v42h-63z" fill="#595b50"/><path d="M198 110V79h21v31" fill="#e1cf9c"/>
+<path d="M190 9H230L224 20H196ZM200 44H220L217 50H203ZM205 62h10v3h-10z" fill="#fff5c9" stroke-width="2"/>
+<use href="#door" transform="translate(168 65) scale(-.45 .45)"/><use href="#door" transform="translate(135 52) scale(-.72 .72)"/><use href="#door" transform="translate(79 31) scale(-1 1)"/>
+<use href="#door" transform="translate(247 65) scale(.43 .43)"/><use href="#door" transform="translate(275 55) scale(.66 .66)"/>
+<path fill="#373931" d="M322 141V26L402 -10V168Z"/>
+<path fill="#edc379" d="M329 143V31L393 5V165Z"/>
+<path fill="#5b594b" d="M343 145V26L394 5V163Z"/>
+<path d="M349 30L388 15V155L349 143Z" fill="url(#hatch)"/>
+<path d="M347 88l17 -1" stroke="#e1d4b0" stroke-width="3"/>
+<path d="M329 143L343 145L307 180H222Z" stroke="none" fill="#e9c57e"/>
+<path d="M415 30L454 17V60L415 65Z" fill="#30332e"/>
+<text transform="translate(420 57) skewY(-14)" font-family="serif" font-size="27" fill="#f3e3b2" stroke="none">17</text>
+</g>
+<rect width="460" height="180" fill="url(#hatch)" opacity=".32"/>
+<rect width="460" height="180" filter="url(#grain)" opacity=".28"/>
+<rect width="460" height="180" fill="url(#fade)"/>
+</svg>

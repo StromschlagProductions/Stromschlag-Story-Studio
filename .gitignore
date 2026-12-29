@@ -39,3 +39,7 @@
 **/client_secret*.json
 Thumbs.db
 .DS_Store
+
+node_modules/
+dist/
+out/

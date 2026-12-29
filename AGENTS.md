@@ -22,4 +22,4 @@ Lies zuerst [README](README.md), den betroffenen Eintrag im [Aufgabenkatalog](do
 
 - Dokumentation auf erreichbare interne Ziele, eindeutige Kennungen, korrekte Quellenzuordnung und klare Trennung von Ist und Plan prüfen.
 - Bei künftiger Software die betroffenen Module und Arbeitswege testen. Web und Windows bei gemeinsamen Änderungen einbeziehen. Offlinebetrieb, fehlendes Codex, Datenerhalt und die Trennung von privaten und ausgelieferten Daten ausdrücklich prüfen.
-- Es gibt noch keine festgelegten Build- oder Testbefehle. Mit der ersten Implementierung die tatsächlich verwendeten Befehle und Plattformen im Repository dokumentieren.
+- Befehle und Abnahme siehe [Handbuch](docs/HANDBUCH.md). Jeden Auftrag mit Zielversion, betroffenen IDs, Freigabeumfang, Tests, offenen Punkten und tatsächlichem Veröffentlichungsstand abschließen. Änderungen im Änderungsverlauf nachführen.

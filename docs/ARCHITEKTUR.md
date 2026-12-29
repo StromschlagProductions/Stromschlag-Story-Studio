@@ -1,6 +1,6 @@
 # Technischer Entwurf
 
-Die folgenden Bausteine beschreiben den Zielzustand. Es gibt noch keine Programmimplementierung. Die erste technische Prüfung soll die offenen Entscheidungen mit einem kleinen, funktionsfähigen Beispiel klären.
+0.1.0 DEV verwendet TypeScript und esbuild. Der Build übersetzt eine feste Liste freigegebener Markdown-Quellen mit marked. Ein Service Worker legt pro Inhaltsstand einen eigenen Cache an. Die Windows-Hülle lädt dieselben Dateien lokal. Die folgenden weitergehenden Ziele bleiben teilweise offen.
 
 ## Eine gemeinsame Grundlage
 
@@ -12,7 +12,7 @@ Die folgenden Bausteine beschreiben den Zielzustand. Es gibt noch keine Programm
 | Freie Besprechung und KI-Analyse | nicht eingeplant | optional über lokal verfügbares Codex |
 | Gemeinsames Idea Lab mit STROMSCRIPT | offen | Ziel nach Kompatibilitätstest |
 
-Die Oberfläche verwendet gemeinsame Webtechnik. Desktop-spezifische Zugriffe liegen hinter einer eigenen Schnittstelle. Als Kandidaten sind eine PWA, eine Windows-Hülle mit Tauri und eine lokale SQLite-Datenbank im Gespräch. Erst nach Prüfung von Start, Installation, Portabilität, Updates und lokaler Codex-Nutzung entscheiden.
+Tauri könnte über Rust und WebView2 Prozesszugriff, lokale Dateien und Updates bereitstellen. Auf Rechnern ohne WebView2 müsste die Laufzeit installiert oder mitgeliefert werden. Electron erlaubt hier denselben Chromium-Stand, node:sqlite und Prozesssteuerung ohne native Zusatzmodule, ein quer gebautes Windows-Paket und plattformübergreifende Oberflächentests. Nachteil ist das größere ZIP. Updates erfolgen vorerst durch getrenntes Entpacken. Eine isolierte Preload-Brücke vermittelt zwischen Renderer und Hauptprozess.
 
 ### Auslieferung des Wissens
 
@@ -43,3 +43,9 @@ Das [Synchronisationskonzept von STROMSCRIPT](https://github.com/StromschlagProd
 Drei Ebenen unterscheiden. Die persönliche Besprechung bleibt im Studio. Eine ausgewählte Erkenntnis darf als neue Notiz im gemeinsamen Idea Lab landen. „In Projekt übernehmen“ in STROMSCRIPT legt eine bewusste Kopie im Ideenpool des jeweiligen Skripts an.
 
 Vor dem ersten Schreibzugriff mit isolierten Testdaten prüfen, wie Konten, gewählter Drive-Ordner, stabile Kennungen, Gerätestände, konkurrierende Fassungen, Papierkorb und Offline-Änderungen erhalten bleiben. Nicht automatisch den jüngsten Zeitstempel bevorzugen. Bis zur nachgewiesenen Kompatibilität bietet sich eine explizite Textübergabe an.
+
+## Realisierter Ausschnitt
+
+Die persönliche Ablage verwendet stabile UUIDs und lokale Revisionen mit Sammlungs- und Projektverweisen. Kein Schreiben in STROMSCRIPT. Vor einem späteren Adapter für stromscript.idea-lab v1 sind Gerätezähler, Kausalstände, Konfliktfassungen, Konto-/Rootbindung und Papierkorb zu ergänzen. Das lokale JSON ist kein Drive-Index.
+
+Die installierte CLI und die offizielle App-Server-README wurden geprüft. Der App Server bietet länger laufende Sitzungen und Ereignisse. Für einzelne explizite Aufträge verwendet das Studio den einfacheren CLI-Prozess mit stdin, JSONL, temporärem Arbeitsordner, deaktiviertem Shell-Werkzeug, ohne Nutzerkonfiguration und im Lesemodus. Der Client prüft login status. Jeder Auftrag enthält nur den neu zusammengestellten Kontext. Die Anmeldung verbleibt bei Codex. Die verlinkten Onlinehandbücher [App Server](https://developers.openai.com/codex/app-server/) und [Anmeldung](https://developers.openai.com/codex/auth/) waren im Entwicklungsnetz gesperrt. Die konkrete lokale Windows-Installation separat prüfen.

@@ -1,0 +1,50 @@
+name: Story Studio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run build && npm test
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  pages:
+    needs: web
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
+  windows:
+    needs: web
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run windows
+      - name: Exe starten und Inhalt prüfen
+        run: |
+          Expand-Archive -Path (Get-Item out/Stromschlag*.zip).FullName -DestinationPath out/test
+          $p = Start-Process 'out/test/Stromschlag Story Studio.exe' -ArgumentList '--studio-smoke' -PassThru
+          if (!$p.WaitForExit(60000)) { $p.Kill(); throw "Zeitlimit" }
+          if ($p.ExitCode -ne 0) { throw "Startfehler" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-x64
+          path: out/Stromschlag*.zip

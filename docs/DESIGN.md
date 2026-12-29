@@ -1,6 +1,6 @@
 # Oberfläche und Bedienung
 
-Gestaltungsentwurf für die erste gemeinsame Oberfläche. Die früher gezeigte Ansicht „Zimmer 17“ liefert den Ausgangspunkt. Der neue Name gilt überall. Eine spätere Umsetzung ist noch zu prüfen.
+0.1.0 DEV setzt die folgende Gestaltung für eine Lese- und Schreibwerkstatt um. Die Referenz war der STROMSCRIPT-Branch feature/web-workplace-publication. Das Studio nutzt kompakte Bedienelemente, lokal eingebettetes Courier Prime (OFL), Segoe UI mit Systemersatz und eine eigene Flurillustration. Bis 1050 CSS-Pixel öffnen sich die Seitenleisten einzeln über dem Text. Die Originalporträts sind nur lokal importierbar.
 
 ## Am Schreibtisch
 
