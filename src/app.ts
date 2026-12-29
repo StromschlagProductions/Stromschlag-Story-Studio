@@ -1,3 +1,4 @@
+import { topics } from "./topics";
 import { scene, tips } from "./room";
 import { personal } from "./personal";
 type Page = {
@@ -78,7 +79,15 @@ const plain = (html: string) => {
   return el.content.textContent || "";
 };
 const texts = all.map((p) =>
-  [p.id, p.title, p.group, plain(p.html)].join(" ").toLowerCase(),
+  [
+    p.id,
+    p.title,
+    p.group,
+    plain(p.html),
+    ...Object.keys(topics).filter((t) => topics[t].includes(p.id)),
+  ]
+    .join(" ")
+    .toLowerCase(),
 );
 const groups = [...new Set(all.filter((p) => p.lesson).map((p) => p.group))];
 function menu() {
@@ -185,7 +194,19 @@ function render() {
     article.innerHTML =
       `<h5>${p.evidence || (p.lesson ? p.id + " · Werkstattnotiz" : p.group)}</h5><h1>${p.title}</h1>${p.html}` +
       (p.id === "home"
-        ? groups
+        ? "<h2>Themen</h2>" +
+          Object.entries(topics)
+            .filter(([, ids]) => ids.length)
+            .map(
+              ([name, ids]) =>
+                "<details><summary>" +
+                name +
+                "</summary>" +
+                ids.map((id) => "<p>" + link(id) + "</p>").join("") +
+                "</details>",
+            )
+            .join("") +
+          groups
             .map(
               (g) =>
                 "<h2>" +
@@ -223,15 +244,24 @@ function render() {
         : "");
   }
   if (p && extra) extra.actions();
-  scroll.scrollTop = state.pos[state.id] || 0;
+  const restore = state.pos[state.id] || 0;
+  scroll.scrollTop = restore;
+  if (restore && document.fonts.status !== "loaded")
+    document.fonts.ready.then(() => {
+      if (state.id === p?.id) scroll.scrollTop = restore;
+    });
 }
 function go(id: string, record = true) {
   if (!Object.hasOwn(pages, id) && !extra?.valid(id)) id = "room";
+  if (idx >= 0)
+    state.pos[state.id] = root.contains("reading")
+      ? readingY
+      : scroll.scrollTop;
   if (record) {
     historyIds.splice(++idx);
     historyIds.push(id);
   }
-  state.pos[state.id] = scroll.scrollTop;
+  $("[data-action=read]").classList.remove("selected");
   state.id = id;
   root.remove("navOpen", "adviceOpen", "reading");
   search.value = "";
@@ -267,6 +297,8 @@ document.addEventListener("click", (event) => {
     go(historyIds[idx], false);
     return;
   }
+  if (cmd === "nav" || cmd === "advice")
+    $("[data-action=read]").classList.remove("selected");
   if (cmd === "nav") {
     root.remove("adviceOpen", "reading");
     root.toggle("navOpen");

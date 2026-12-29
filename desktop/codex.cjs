@@ -56,12 +56,14 @@ function client() {
       const task = (active = { child, cancelled: false });
       const timer = setTimeout(stop, prompt ? 180000 : 15000);
       let log = "",
+        stdout = "",
         missing = false;
       child.on("error", () => (missing = true));
       for (const stream of [child.stdout, child.stderr]) {
         stream.setEncoding("utf8");
         stream.on("data", (s) => {
           log += s;
+          if (stream === child.stdout) stdout += s;
           if (log.length > 4000000) stop();
         });
       }
@@ -89,7 +91,7 @@ function client() {
                 },
           );
         const messages = [];
-        for (const line of log.split("\n"))
+        for (const line of stdout.split("\n"))
           try {
             const event = JSON.parse(line);
             if (

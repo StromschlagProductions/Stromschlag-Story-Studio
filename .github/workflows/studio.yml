@@ -28,6 +28,15 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Öffentliche Seite und Anwendung prüfen
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors "$URL" -o index.html
+          grep -q 'Stromschlag Story Studio' index.html
+          curl -fsSL --retry 5 --retry-all-errors "${URL%/}/app.js" -o app.js
+          grep -q 'INF-01' app.js
   windows:
     needs: web
     runs-on: windows-latest
@@ -48,3 +57,26 @@ jobs:
         with:
           name: Windows-x64
           path: out/Stromschlag*.zip
+  release:
+    if: github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Release 0.1.0 DEV')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: Windows-x64
+          path: release
+      - name: Geprüfte Entwicklungsfassung bereitstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && zip -q ../release/Stromschlag-Story-Studio-0.1.0-DEV-Web.zip *)
+          (cd release && sha256sum *.zip > SHA256SUMS.txt)
+          gh release create v0.1.0-dev release/* --target "$GITHUB_SHA" --prerelease --title "Stromschlag Story Studio 0.1.0 DEV" --notes "Erste Entwicklungsfassung. Windows x64 vollständig entpacken und Stromschlag Story Studio.exe starten. Unsignierter Build. Web-ZIP über HTTPS oder localhost bereitstellen. Siehe docs/HANDBUCH.md für Codex, Datensicherung und persönlichen Bildimport. Kein bestätigter Codex-Livetest."

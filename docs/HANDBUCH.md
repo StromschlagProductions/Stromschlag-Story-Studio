@@ -34,3 +34,5 @@ Node 24 und npm, im Repository:
 - `npm start` startet die Desktop-Entwicklung. `node tests/desktop.mjs` prüft Eingaben und Neustart in einem temporären Profil mit grafischer Sitzung.
 - `npm run windows` benötigt curl, prüft das Electron-Archiv gegen die im npm-Paket hinterlegte SHA-256 und erzeugt das ZIP in out. Optional ELECTRON_ZIP als lokaler Archivpfad. Unter Windows startet `& '.\out\Windows\Stromschlag Story Studio.exe' --studio-smoke` mit isoliertem Profil. Exitcode 0 erfordert Szene, persönliche Navigation und SQLite-Zugriff.
 - GitHub Actions baut bei Push auf main und manuell. In Settings → Pages „GitHub Actions“ wählen. Vor einer Freigabe den Starttest und das Artefakt prüfen. Releases mit eigener Versionsnummer und Prüfsumme kennzeichnen.
+
+Die erste Freigabe wird aus dem erfolgreichen Windows-Artefakt und einem neuen Web-Build des gleichen Commits als GitHub-Prerelease erstellt. Den Release-Schritt nur für eine neue Versionsnummer anpassen. Pages-Deployment und Release laufen unabhängig voneinander. Der Pages-Schritt prüft nach Bereitstellung Titel und Artikelkennung über die öffentliche URL.

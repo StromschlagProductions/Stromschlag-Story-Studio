@@ -136,8 +136,15 @@ try {
     "19px",
   );
   await action("mark");
+  await p.locator("#scroll").evaluate((el) => (el.scrollTop = 420));
+  await p.waitForFunction(
+    () =>
+      JSON.parse(localStorage.getItem("stromschlag-studio-v1")).pos.room ===
+      420,
+  );
   await p.reload();
   assert(await p.locator("[data-action=mark].selected").count());
+  assert.equal(await p.locator("#scroll").evaluate((el) => el.scrollTop), 420);
   await p.fill("input", "Mixer");
   await p.click('nav a[href="#INF-01"]');
   await p.click('article a[href="#AKU-01"]');

@@ -24,3 +24,11 @@ Wie klingt eine leere Station, wenn ausgerechnet dort jemand klingelt? In dieser
 | Welche Regeln gelten für die Arbeit im Repository? | [AGENTS.md](AGENTS.md) |
 
 Dieses eigenständige Projekt gehört zur Produktfamilie von Stromschlag Productions. [STROMSCRIPT](https://github.com/StromschlagProductions/Stromscript) bleibt das separate Schreibprogramm. Die persönliche Sammlung von Originalwerken, Gesprächsverläufen und Entwürfen bleibt außerhalb dieses Repositorys.
+
+## Erste Entwicklungsfassung
+
+[Windows x64 und Web-Paket](https://github.com/StromschlagProductions/Stromschlag-Story-Studio/releases/tag/v0.1.0-dev) · [Handbuch](docs/HANDBUCH.md)
+
+Mit Node 24 im Projektordner `npm ci`, dann `npm run build` und `npm start`. Für die Browserausgabe das Verzeichnis dist über localhost oder HTTPS bereitstellen. Die Bibliothek funktioniert ohne Anmeldung. Persönliche Texte und freie Codex-Gespräche sind der Desktop-Ausgabe vorbehalten.
+
+![Zimmer 17 in der Web-App](docs/bilder/zimmer-17.png)
