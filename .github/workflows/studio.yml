@@ -38,7 +38,6 @@ jobs:
           curl -fsSL --retry 5 --retry-all-errors "${URL%/}/app.js" -o app.js
           grep -q 'INF-01' app.js
   windows:
-    needs: web
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -59,7 +58,7 @@ jobs:
           path: out/Stromschlag*.zip
   release:
     if: github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Release 0.1.0 DEV')
-    needs: windows
+    needs: [web, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write

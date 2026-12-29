@@ -49,6 +49,6 @@ Stand 29. Dezember 2026. **Erfasst** bedeutet geplant. **Entwurf** bedeutet, das
 ## Prüfnachweis 0.1.0 DEV
 
 - T01 und B01 · Gemeinsame Oberfläche, Offline-Browsertest über alle 34 Artikel und fünf Analysen, neun Varianten und sechs Breiten geprüft. Windows-x64-Paket erzeugt. Erster nativer Windows-Start mit SQLite und Navigation auf GitHub Actions erfolgreich. Electron unter Linux bei 100, 125 und 150 Prozent geprüft.
-- T02 und B02 · Redaktionelle Beratung und CLI-Prozess umgesetzt. Fehlende Installation, fehlende Anmeldung, Abbruch, Antwort und Limit kontrolliert getestet. Gespräch mit Testprozess nach Neustart wiederaufgenommen. Cloud-Liveversuch ohne Antwort. Persönlicher Windows-Livetest offen.
-- T03 · SQLite-Neustart und Wiederherstellung mit Testdaten sowie Desktop-Neustart mit Projekt und Notiz geprüft. Kein Drive-Abgleich.
+- T02 und B02 · Redaktionelle Beratung und CLI-Prozess umgesetzt. Fehlende Installation, fehlende Anmeldung, Abbruch, Antwort und Limit kontrolliert getestet. Gespräch mit Testprozess nach Neustart wiederaufgenommen. Lokaler Import des Originalbilds und Seitenverhältnis geprüft. Cloud-Liveversuch ohne Antwort. Persönlicher Windows-Livetest offen.
+- T03 · SQLite-Neustart und Wiederherstellung über die Desktop-Oberfläche mit Testdaten sowie Desktop-Neustart mit Projekt und Notiz geprüft. Kein Drive-Abgleich.
 - T04 · Freigabeliste, Kennungen, interne Verweise und privater Testmarker im Build geprüft. Öffentlicher Betrieb separat abzunehmen.

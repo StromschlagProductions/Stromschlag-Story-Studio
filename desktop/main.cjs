@@ -38,7 +38,9 @@ else
     });
     win.removeMenu();
     const wc = win.webContents;
-    wc.on("will-navigate", (e) => e.preventDefault());
+    wc.on("will-navigate", (e, url) => {
+      if (url !== entry) e.preventDefault();
+    });
     wc.setWindowOpenHandler(({ url }) => {
       if (url.startsWith("https://")) shell.openExternal(url);
       return { action: "deny" };

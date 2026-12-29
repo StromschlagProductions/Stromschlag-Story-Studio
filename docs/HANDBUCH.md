@@ -36,3 +36,5 @@ Node 24 und npm, im Repository:
 - GitHub Actions baut bei Push auf main und manuell. In Settings → Pages „GitHub Actions“ wählen. Vor einer Freigabe den Starttest und das Artefakt prüfen. Releases mit eigener Versionsnummer und Prüfsumme kennzeichnen.
 
 Die erste Freigabe wird aus dem erfolgreichen Windows-Artefakt und einem neuen Web-Build des gleichen Commits als GitHub-Prerelease erstellt. Den Release-Schritt nur für eine neue Versionsnummer anpassen. Pages-Deployment und Release laufen unabhängig voneinander. Der Pages-Schritt prüft nach Bereitstellung Titel und Artikelkennung über die öffentliche URL.
+
+Die Desktop-Prüfung deckt auch das Neuladen nach einer Sicherungswiederherstellung ab. Im Linux-Test liefert ein lokaler Testprozess die synthetische Antwort für die Wiederaufnahme eines Gesprächs.

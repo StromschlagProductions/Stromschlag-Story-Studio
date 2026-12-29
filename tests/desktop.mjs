@@ -97,6 +97,26 @@ try {
   assert.equal(await p.inputValue("#text"), "Eine Uhr klingelt.");
   assert.equal(await p.inputValue("#category"), "Offene Frage");
   assert(await p.inputValue("#story"));
+  await app.evaluate(
+    ({ dialog }, file) => {
+      dialog.showSaveDialog = async () => ({ filePath: file });
+      dialog.showOpenDialog = async () => ({ filePaths: [file] });
+      dialog.showMessageBox = async () => ({ response: 1 });
+    },
+    path.join(home, "backup.json"),
+  );
+  await p.click("[data-action=settings]");
+  await p.click("[data-action=backup]");
+  await p.waitForFunction(
+    () => document.querySelector("#result")?.textContent === "Gesichert",
+  );
+  await p.click("dialog form button");
+  await p.fill("#text", "Zweite Fassung");
+  await p.click("[data-action=settings]");
+  await p.click("[data-action=restore]");
+  await p.waitForFunction(
+    () => document.querySelector("#text")?.value === "Eine Uhr klingelt.",
+  );
   if (fake) {
     if (!(await p.isVisible("nav"))) await p.click("[data-action=nav]");
     await p.click('[href="#archive"]');
