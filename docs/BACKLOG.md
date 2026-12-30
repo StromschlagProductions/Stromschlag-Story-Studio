@@ -52,3 +52,10 @@ Stand 29. Dezember 2026. **Erfasst** bedeutet geplant. **Entwurf** bedeutet, das
 - T02 und B02 · Redaktionelle Beratung und CLI-Prozess umgesetzt. Fehlende Installation, fehlende Anmeldung, Abbruch, Antwort und Limit kontrolliert getestet. Gespräch mit Testprozess nach Neustart wiederaufgenommen. Lokaler Import des Originalbilds und Seitenverhältnis geprüft. Cloud-Liveversuch ohne Antwort. Persönlicher Windows-Livetest offen.
 - T03 · SQLite-Neustart und Wiederherstellung über die Desktop-Oberfläche mit Testdaten sowie Desktop-Neustart mit Projekt und Notiz geprüft. Kein Drive-Abgleich.
 - T04 · Freigabeliste, Kennungen, interne Verweise und privater Testmarker im Build geprüft. Öffentlicher Betrieb separat abzunehmen.
+
+## Entwicklungsauftrag 002 · 0.2.0 DEV
+
+- T01, B01 und B02 · Gemeinsame Lesebuchoberfläche und private Originalfassung. 54 von 54 Vergleichspaaren bei Standardschrift pixelgleich. Zimmer 17, Begleiter und frühere Artikel über das Studiomenü.
+- T02, T03 und B06 · Keine Modell- oder Drive-Erweiterung. Elektronische Ablage von Projekten, Notizen und Gesprächen unverändert. Neustart, Textsicherung und Paketwechsel mit synthetischen persönlichen Daten geprüft.
+- T04 und B08 · Getrennte Freigabeliste und lokale Paketprüfung mit atomarer Aktualisierung. GitHub Actions prüft öffentliche Ausgaben und Windows-Start.
+- R04 und R09 · Vorhandene Lesefassung einschließlich Einführung und 18 Kapiteln lokal übernommen. Keine neue redaktionelle Forschung oder öffentliche Auszugsfreigabe. Der fachliche Prüfstand der Texte bleibt unverändert.

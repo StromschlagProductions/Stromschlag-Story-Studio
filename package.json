@@ -1,6 +1,6 @@
 {
   "name": "stromschlag-story-studio",
-  "version": "0.1.0-dev",
+  "version": "0.2.0-dev",
   "private": true,
   "scripts": {
     "build": "tsc && node build.mjs",
@@ -13,6 +13,7 @@
     "adm-zip": "0.7.2",
     "electron": "42.11.18",
     "esbuild": "0.28.2",
+    "fflate": "0.8.2",
     "lucide-static": "1.96.0",
     "marked": "18.4.5",
     "playwright-core": "1.66.1",

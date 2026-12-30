@@ -33,7 +33,7 @@ async function launch() {
     },
   });
   const p = await app.firstWindow();
-  await p.waitForSelector("header strong");
+  await p.waitForSelector("header .brand");
   p.setDefaultTimeout(5000);
   return { app, p };
 }
@@ -67,13 +67,13 @@ try {
         path.join(process.env.STUDIO_SHOTS, "desktop-" + zoom + ".png"),
       );
   }
-  if (!(await p.isVisible("nav"))) await p.click("[data-action=nav]");
-  await p.click('[href="#stories"]');
+  await p.keyboard.press("Alt+m");
+  await p.click('#menu [href="#stories"]');
   await p.click("[data-action=story]");
   await p.fill("#title", "Erfundene Station");
   await p.fill("#text", "PRIVATE_TEST_MARKER");
-  if (!(await p.isVisible("nav"))) await p.click("[data-action=nav]");
-  await p.click('[href="#notes"]');
+  await p.keyboard.press("Alt+m");
+  await p.click('#menu [href="#notes"]');
   await p.click("[data-action=note]");
   await p.fill("#text", "Eine Uhr klingelt.");
   await p.selectOption("#story", { index: 1 });
@@ -81,7 +81,7 @@ try {
   await p.click("[data-action=talk]");
   await p.fill("#question", "Warum?");
   await p.click("[data-action=preview]");
-  const text = await p.innerText("dialog");
+  const text = await p.innerText("#menu");
   assert(
     text.includes("Eine Uhr klingelt.") &&
       !text.includes("PRIVATE_TEST_MARKER"),
@@ -90,7 +90,7 @@ try {
     await p.click("[data-action=send]");
     await p.waitForSelector("#chat pre");
     assert.equal(await p.innerText("#chat pre"), "Testantwort zur Uhr");
-  } else await p.click("dialog form button");
+  } else await p.click("#menu form button");
   await app.close();
   ({ app, p } = await launch());
   await p.waitForSelector("#text");
@@ -105,21 +105,23 @@ try {
     },
     path.join(home, "backup.json"),
   );
-  await p.click("[data-action=settings]");
+  await p.keyboard.press("Alt+m");
+  await p.click("#menu [data-action=settings]");
   await p.click("[data-action=backup]");
   await p.waitForFunction(
     () => document.querySelector("#result")?.textContent === "Gesichert",
   );
-  await p.click("dialog form button");
+  await p.click("#menu form button");
   await p.fill("#text", "Zweite Fassung");
-  await p.click("[data-action=settings]");
+  await p.keyboard.press("Alt+m");
+  await p.click("#menu [data-action=settings]");
   await p.click("[data-action=restore]");
   await p.waitForFunction(
     () => document.querySelector("#text")?.value === "Eine Uhr klingelt.",
   );
   if (fake) {
-    if (!(await p.isVisible("nav"))) await p.click("[data-action=nav]");
-    await p.click('[href="#archive"]');
+    await p.keyboard.press("Alt+m");
+    await p.click('#menu [href="#archive"]');
     await p.click("article a");
     await p.click("[data-action=talk]");
     assert.equal(await p.inputValue("#material"), "Testantwort zur Uhr");

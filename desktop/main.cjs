@@ -140,7 +140,13 @@ else
     await win.loadURL(entry);
     if (smoke) {
       const ok = await wc.executeJavaScript(
-        `Boolean(document.querySelector('.script')&&document.querySelector('[href="#notes"]')&&Array.isArray(window.studio.read()))`,
+        `(async()=>{
+ for(let i=0;i<100&&!document.querySelector('.lead');i++)await new Promise(r=>setTimeout(r,50))
+ document.querySelector('nav [href="werkstatt.html"]').click()
+ if(!document.querySelector('[href="#notes"]'))return false
+ document.querySelector('[href="#room"]').click()
+ return Boolean(document.querySelector('.script')&&Array.isArray(window.studio.read()))
+ })()`,
       );
       app.exit(ok ? 0 : 1);
     }

@@ -107,6 +107,19 @@ try {
   await p.waitForFunction(() => navigator.serviceWorker.controller);
   await p.context().setOffline(true);
   await p.reload();
+  const tools = async () => {
+    await p.keyboard.press("Alt+m");
+    await p.waitForSelector("#menu[open]");
+  };
+  const menuAction = async (name) => {
+    await tools();
+    await action(name);
+  };
+  await p.waitForSelector(".lead");
+  assert.equal(await p.locator("header nav a").count(), 3);
+  assert.equal(await p.locator('[href="#notes"]').count(), 0);
+  await p.click('nav [href="werkstatt.html"]');
+  await p.locator('main [href="#room"]').first().click();
   assert.equal(await p.locator("h1").innerText(), "Zimmer 17");
   assert.equal(await p.locator('[href="#notes"]').count(), 0);
   const scenes = new Set();
@@ -126,39 +139,58 @@ try {
     }
   assert.equal(scenes.size, 9);
   await p.locator("#more summary").click();
-  await action("read");
+  await menuAction("read");
   assert(!(await p.locator("nav").isVisible()));
-  await action("read");
+  await menuAction("read");
   assert(await p.locator("#more").evaluate((el) => el.open));
-  await action("plus");
+  await menuAction("plus");
   assert.equal(
-    await p.locator("article").evaluate((el) => getComputedStyle(el).fontSize),
-    "19px",
+    await p.evaluate(() =>
+      Math.round(
+        (parseFloat(getComputedStyle(document.documentElement).fontSize) * 18) /
+          16,
+      ),
+    ),
+    19,
   );
-  await action("mark");
-  await p.locator("#scroll").evaluate((el) => (el.scrollTop = 420));
+  await menuAction("mark");
+  await p.evaluate(() => scrollTo(0, 420));
   await p.waitForFunction(
     () =>
       JSON.parse(localStorage.getItem("stromschlag-studio-v1")).pos.room ===
       420,
   );
   await p.reload();
-  assert(await p.locator("[data-action=mark].selected").count());
-  assert.equal(await p.locator("#scroll").evaluate((el) => el.scrollTop), 420);
-  await p.fill("input", "Mixer");
-  await p.click('nav a[href="#INF-01"]');
+  await p.waitForFunction(() => scrollY === 420);
+  await tools();
+  assert.equal(
+    (await p.innerText("[data-action=mark]")).trim(),
+    "Lesezeichen entfernen",
+  );
+  await p.keyboard.press("Escape");
+  await p.click('nav [href="bibliothek.html"]');
+  await p.fill("#suchwort", "Mixer");
+  await p.click('.results a[href="#INF-01"]');
   await p.click('article a[href="#AKU-01"]');
-  await action("back");
+  await menuAction("back");
+  await p.waitForSelector('h1:text("Wer weiß was?")');
   assert.equal(await p.locator("h1").innerText(), "Wer weiß was?");
-  await action("forward");
+  await menuAction("forward");
+  await p.waitForSelector('h1:text("Telefon, Funk und Aufnahmen")');
+  assert.equal(
+    await p.locator("h1").innerText(),
+    "Telefon, Funk und Aufnahmen",
+  );
+  await p.click('nav [href="bibliothek.html"]');
   const ids = await p
-    .locator("nav details a")
+    .locator("main .entry")
     .evaluateAll((nodes) => nodes.map((a) => a.hash.slice(1)));
-  assert.equal(ids.length, 39);
+  assert.equal(new Set(ids).size, 39);
   for (const id of [...ids, "sources", "works", "room"]) {
-    await p.fill("input", id);
-    await p.click('nav a[href="#' + id + '"]');
-    assert((await p.locator("article").innerText()).length > 120);
+    await p.click('nav [href="bibliothek.html"]');
+    await p.fill("#suchwort", id);
+    await p.click('.results a[href="#' + id + '"]');
+    assert((await p.innerText("article")).length > 120);
   }
   for (const width of [1440, 768]) {
     for (const scale of [1, 1.25, 1.5]) {

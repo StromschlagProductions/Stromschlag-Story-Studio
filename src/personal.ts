@@ -197,7 +197,7 @@ export function personal(
         ) || current.text
       );
     }
-    return ($(".script") || $("article")).innerText;
+    return ($(".script") || $("main article") || $("main")).innerText;
   }
   function discuss() {
     if (busy) return showAdvice();
@@ -293,8 +293,9 @@ export function personal(
     if (cmd === "save" && current) save(current);
     if (cmd === "talk") discuss();
     if (cmd === "take") {
+      close();
       const row = create("note", {
-        title: current?.title || "Zimmer 17",
+        title: current?.title || $("main h1")?.textContent || "Lesebuch",
         text: material(),
         story: current?.story || "",
       });
@@ -336,10 +337,9 @@ export function personal(
     editor,
     actions() {
       current = undefined;
-      $("article").insertAdjacentHTML(
-        "beforeend",
+      return (
         btn("talk", "messages-square", "Mit George & Steven besprechen") +
-          btn("take", "notebook-pen", "Als neue Notiz übernehmen"),
+        btn("take", "notebook-pen", "Als neue Notiz übernehmen")
       );
     },
     settings: () =>

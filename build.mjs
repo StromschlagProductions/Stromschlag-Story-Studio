@@ -82,6 +82,15 @@ fs.rmSync("dist", { recursive: true, force: true });
 fs.mkdirSync("dist");
 for (const file of [
   "index.html",
+  "lesen.css",
+  "fflate.txt",
+  "Inter-OFL.txt",
+  "Lora-OFL.txt",
+  "Inter_400Regular.ttf",
+  "Inter_700Bold.ttf",
+  "Lora_400Regular.ttf",
+  "Lora_400Regular_Italic.ttf",
+  "Lora_700Bold.ttf",
   "style.css",
   "manifest.webmanifest",
   "logo.svg",
@@ -104,7 +113,9 @@ for (const f of files) {
   const bytes = fs.readFileSync("dist/" + f);
   assert(
     !bytes.includes("PRIVATE_TEST_MARKER") &&
-      !bytes.includes("BEGIN PRIVATE KEY"),
+      !bytes.includes("BEGIN PRIVATE KEY") &&
+      !bytes.includes("const eintraege=[[") &&
+      !bytes.includes('id="local-book"'),
     f,
   );
   hash.update(bytes);

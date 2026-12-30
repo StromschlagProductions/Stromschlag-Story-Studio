@@ -44,8 +44,8 @@ PE.Resource.IconGroupEntry.replaceIconsForResource(
   ),
 );
 const v = PE.Resource.VersionInfo.fromEntries(res.entries)[0];
-v.setFileVersion(0, 1, 0, 0, 1033);
-v.setProductVersion(0, 1, 0, 0, 1033);
+v.setFileVersion(0, 2, 0, 0, 1033);
+v.setProductVersion(0, 2, 0, 0, 1033);
 v.setStringValues(
   { lang: 1033, codepage: 1200 },
   {
@@ -55,8 +55,8 @@ v.setStringValues(
     LegalCopyright: "© 2026 Stromschlag Productions",
     InternalName: name,
     OriginalFilename: name + ".exe",
-    ProductVersion: "0.1.0 DEV",
-    FileVersion: "0.1.0 DEV",
+    ProductVersion: "0.2.0 DEV",
+    FileVersion: "0.2.0 DEV",
   },
 );
 v.outputToResourceEntries(res.entries);
@@ -79,11 +79,11 @@ fs.writeFileSync(
   JSON.stringify({
     name: "stromschlag-story-studio",
     productName: name,
-    version: "0.1.0-dev",
+    version: "0.2.0-dev",
     main: "desktop/main.cjs",
   }),
 );
 fs.cpSync("dist", app + "/dist", { recursive: true });
 const output = new Zip();
 output.addLocalFolder(root);
-output.writeZip("out/Stromschlag-Story-Studio-0.1.0-DEV-Windows-x64.zip");
+output.writeZip("out/Stromschlag-Story-Studio-0.2.0-DEV-Windows-x64.zip");

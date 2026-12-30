@@ -32,7 +32,7 @@ export function scene(
   ][s];
   const note = '<p class="cue">' + message + "</p>";
   const audio = recordings[h + "-" + s];
-  return `<div class="hero"><h5>Hörspielübung &nbsp; / &nbsp; 01</h5><h1>Zimmer 17</h1><div>Spannung durch Informationsverteilung</div></div>
+  return `<div class="intro"><div class="rubrik">Hörspielübung &nbsp; / &nbsp; 01</div><h1>Zimmer 17</h1><div>Spannung durch Informationsverteilung</div></div>
  <div class="choices">${choices("hint", timing, h, "Zeitpunkt des Hinweises")}${choices("sound", sounds, s, "Akustische Darstellung")}</div>
  <div class="script" aria-live="polite"><div class="sceneTitle">${icon("radio")} Die Szene <small>${icon("clock")} 02:13 Uhr</small></div>
  <p>${place.replace(", 02:13 Uhr", "")}</p>${h === 0 ? note : ""}<p>${call}</p><p>${nurse}</p><p>${click}</p><p>${line}</p>${h === 1 ? note : ""}</div>

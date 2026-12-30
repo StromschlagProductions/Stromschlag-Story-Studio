@@ -3,44 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172529" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
-    <title>Stromschlag Story Studio</title>
+    <title>Lesebuch · Stromschlag Story Studio</title>
     <link rel="icon" href="logo.svg" />
     <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="lesen.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header></header>
-    <div id="layout">
-      <nav>
-        <label id="search"
-          ><input
-            type="search"
-            placeholder="Durchsuchen …"
-            aria-label="Volltextsuche"
-        /></label>
-        <section></section>
-      </nav>
-      <main>
-        <div id="bar"></div>
-        <div id="scroll"><article></article></div>
-      </main>
-      <aside>
-        <div id="advisors"></div>
-        <div id="chat"></div>
-      </aside>
-    </div>
-    <footer>
-      <span id="status" role="status"></span
-      ><span>LET THEM HEAR IT – DON'T TELL THEM.</span>
-    </footer>
-    <dialog>
+    <div id="scroll"></div>
+    <dialog id="menu">
       <form method="dialog"><button>Schließen ×</button></form>
       <section></section>
     </dialog>
+    <dialog id="beratung">
+      <form method="dialog"><button>Schließen ×</button></form>
+      <div id="advisors"></div>
+      <div id="chat"></div>
+    </dialog>
+    <output id="status" role="status" hidden></output>
     <script src="app.js"></script>
   </body>
 </html>
